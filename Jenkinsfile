@@ -1,14 +1,21 @@
-pipeline {
-    agent any
+pipelineJob('First-Jenkins-Job') {
+    description('My first job created using Job DSL')
 
-    stages {
-        stage('Generate Jobs') {
-            steps {
-                jobDsl(
-                    targets: 'firstjob',
-                    sandbox: true
-                )
-            }
+    definition {
+        cps {
+            script('''
+                pipeline {
+                    agent any
+                    stages {
+                        stage('Hello') {
+                            steps {
+                                echo 'Hello Jenkins!'
+                            }
+                        }
+                    }
+                }
+            ''')
+            sandbox()
         }
     }
 }
