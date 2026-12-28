@@ -9,7 +9,7 @@ pipelineJob('First-Jenkins-Job') {
                     stages {
                         stage('Hello') {
                             steps {
-                                echo 'Hello Jenkins!'
+                                echo "Hello Jenkins!'test"
                             }
                         }
                     }
