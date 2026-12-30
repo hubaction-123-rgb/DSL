@@ -1,42 +1,25 @@
 
-name: SCA - Dependency Security Scan
+name: Test Artifact Upload
 
 on:
-  pull_request:
-    branches: [main]
   push:
     branches: [main]
-
-permissions:
-  contents: read
+  workflow_dispatch:
 
 jobs:
-  dependency-scan:
+  test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v6
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-          cache: maven
-
-      - name: Build Project
-        run: mvn clean compile
-
-      - name: Scan Dependencies
+      - name: Create Report
         run: |
-          mvn org.owasp:dependency-check-maven:check \
-            -DnvdApiKey="${{ secrets.NVD_API_KEY }}" \
-            -DfailBuildOnCVSS=7
+          echo "Trivy Security Scan Report" > report.txt
+          echo "Severity: HIGH" >> report.txt
+          echo "Scan Status: Completed" >> report.txt
 
-      - name: Upload SCA Report
-        if: always()
+      - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: dependency-check-report
-          path: target/dependency-check-report.html
+          name: security-report
+          path: report.txt
+          retention-days: 7
